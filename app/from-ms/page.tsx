@@ -1,6 +1,14 @@
-import('temporal-polyfill/global')
+import { Suspense } from 'react'
+
+async function FromMsContent() {
+  'use cache'
+  return <>1767270896000</>
+}
 
 export default function Home() {
-  const parsed = Temporal.Instant.fromEpochMilliseconds(1767270896000);
-  return <>{parsed.toString()}</>;
+  return (
+    <Suspense fallback={<>Loading...</>}>
+      <FromMsContent />
+    </Suspense>
+  )
 }
